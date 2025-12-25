@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parayana Tracker — Guru & Sai</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Parayana Tracker</h1>
+
+    <div class="tabs" role="tablist" aria-label="Parayana Tabs">
+      <button id="tab-guru" class="tab active" data-type="guru">Guru Charitra</button>
+      <button id="tab-sai" class="tab" data-type="sai">Sai Satcharitra</button>
+      <button id="reset-btn" class="tab reset" title="Admin: reset votes">Reset Votes</button>
+    </div>
+
+    <section class="summary" aria-live="polite">
+      <div>Total rows: <span id="total-rows">0</span></div>
+      <div>Completed: <span id="completed-count">0</span></div>
+      <div>Not completed: <span id="notcompleted-count">0</span></div>
+      <div id="week-label"></div>
+    </section>
+
+    <section id="table-wrap">
+      <table id="parayana-table">
+        <thead>
+          <tr>
+            <th>Serial No</th>
+            <th>Name</th>
+            <th>Assigned Chapters</th>
+            <th>Vote (Completed ✅ / Not Completed ❌)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer class="note">
+      This is a fully static app. Votes are stored in Firestore.
+    </footer>
+  </main>
+
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
